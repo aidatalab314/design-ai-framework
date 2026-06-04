@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProductDesignAssistant_Input",
+  "description": "product-design-assistant Core Agent 的輸入格式",
+  "type": "object",
+  "required": ["request"],
+  "properties": {
+    "request": {
+      "type": "string",
+      "description": "使用者描述的產品設計需求或問題，自由文字"
+    },
+    "product_context": {
+      "type": "object",
+      "description": "產品基本資訊（選填，提供可提升分析精準度）",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "產品/服務名稱"
+        },
+        "category": {
+          "type": "string",
+          "description": "產品類型，例：B2C App / B2B SaaS / 電商平台"
+        },
+        "target_market": {
+          "type": "string",
+          "description": "目標市場或地區，例：台灣市場、東南亞"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["concept", "mvp", "growth", "mature"],
+          "description": "產品階段"
+        },
+        "description": {
+          "type": "string",
+          "description": "產品功能或服務的簡短說明"
+        }
+      }
+    },
+    "analysis_focus": {
+      "type": "array",
+      "description": "明確指定要執行的設計方法（選填，若不填由 Core Agent 自行判斷）",
+      "items": {
+        "type": "string",
+        "enum": ["persona", "competitor_analysis", "cjm"]
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "description": "限制條件（選填）",
+      "properties": {
+        "time_to_market": {
+          "type": "string",
+          "description": "上市時程限制，例：3 個月內"
+        },
+        "budget_range": {
+          "type": "string",
+          "description": "預算範圍"
+        },
+        "team_size": {
+          "type": "string",
+          "description": "設計/開發團隊規模"
+        },
+        "other": {
+          "type": "string",
+          "description": "其他限制或注意事項"
+        }
+      }
+    }
+  }
+}

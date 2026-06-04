@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PublicServiceAssistant_Input",
+  "description": "public-service-assistant Core Agent 的輸入格式",
+  "type": "object",
+  "required": ["request"],
+  "properties": {
+    "request": {
+      "type": "string",
+      "description": "使用者描述的公共服務設計需求或問題，自由文字"
+    },
+    "service_context": {
+      "type": "object",
+      "description": "服務基本資訊（選填，提供可提升分析精準度）",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "服務或政策名稱"
+        },
+        "agency": {
+          "type": "string",
+          "description": "主責機關，例：數位部、衛生福利部"
+        },
+        "service_type": {
+          "type": "string",
+          "description": "服務類型，例：行政申辦、社會福利、公共設施、資訊服務"
+        },
+        "target_population": {
+          "type": "string",
+          "description": "主要服務對象，例：65歲以上長者、新住民、小型企業主"
+        },
+        "region": {
+          "type": "string",
+          "description": "適用地區，例：台灣全國、台北市"
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["policy_planning", "service_design", "pilot", "rollout", "optimization"],
+          "description": "服務所處階段"
+        },
+        "description": {
+          "type": "string",
+          "description": "服務目的與現況的簡短說明"
+        }
+      }
+    },
+    "analysis_focus": {
+      "type": "array",
+      "description": "明確指定要執行的設計方法（選填，若不填由 Core Agent 自行判斷）",
+      "items": {
+        "type": "string",
+        "enum": ["service_blueprint", "stakeholder_map", "policy_analysis"]
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "description": "限制條件（選填）",
+      "properties": {
+        "policy_deadline": {
+          "type": "string",
+          "description": "政策或法規時間限制，例：2025年底前完成數位化"
+        },
+        "budget_source": {
+          "type": "string",
+          "description": "預算來源，例：前瞻計畫、年度預算"
+        },
+        "known_regulations": {
+          "type": "array",
+          "description": "已知相關法規或政策",
+          "items": { "type": "string" }
+        },
+        "other": {
+          "type": "string",
+          "description": "其他限制或注意事項"
+        }
+      }
+    }
+  }
+}

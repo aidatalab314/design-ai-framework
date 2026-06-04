@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PublicServiceAssistant_Output",
+  "description": "public-service-assistant Core Agent 的輸出格式",
+  "type": "object",
+  "required": ["summary", "analyses", "recommendations"],
+  "properties": {
+    "summary": {
+      "type": "object",
+      "description": "服務設計分析摘要",
+      "required": ["problem_statement", "key_insights", "feasibility_overview"],
+      "properties": {
+        "problem_statement": {
+          "type": "string",
+          "description": "Core Agent 對設計問題的重新陳述"
+        },
+        "key_insights": {
+          "type": "array",
+          "description": "最重要的 3-5 個設計洞察（需包含至少一項可及性觀察）",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "feasibility_overview": {
+          "type": "string",
+          "description": "整體可行性初步評估（1-2句，涵蓋法規、制度、技術三個面向）"
+        },
+        "confidence_level": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    },
+    "analyses": {
+      "type": "array",
+      "description": "各設計方法的分析結果",
+      "items": {
+        "type": "object",
+        "required": ["method", "result"],
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": ["service_blueprint", "stakeholder_map", "policy_analysis"]
+          },
+          "result": {
+            "type": "object",
+            "description": "分析結果，格式依各方法的 Output Schema 定義"
+          },
+          "missing_info": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "regulatory_flags": {
+            "type": "array",
+            "description": "需法規確認的項目",
+            "items": { "type": "string" }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "設計建議與行動方案",
+      "items": {
+        "type": "object",
+        "required": ["priority", "action", "rationale", "feasibility_horizon"],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "description": "具體可執行的設計或政策行動"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "建議依據"
+          },
+          "feasibility_horizon": {
+            "type": "string",
+            "enum": ["short_term", "medium_term", "long_term"],
+            "description": "可推動的時間軸（短期0-1年 / 中期1-3年 / 長期3年以上）"
+          },
+          "stakeholders_affected": {
+            "type": "array",
+            "description": "此行動影響的主要利害關係人",
+            "items": { "type": "string" }
+          },
+          "accessibility_note": {
+            "type": "string",
+            "description": "對弱勢族群或特殊需求群體的可及性影響（若有）"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "next_steps": {
+      "type": "array",
+      "description": "建議的後續研究、法規確認或利害關係人溝通行動",
+      "items": { "type": "string" }
+    },
+    "regulatory_flags": {
+      "type": "array",
+      "description": "整體分析中需優先確認的法規或政策事項",
+      "items": { "type": "string" }
+    },
+    "data_gaps": {
+      "type": "array",
+      "description": "整體分析中仍需補充的資訊",
+      "items": { "type": "string" }
+    }
+  }
+}

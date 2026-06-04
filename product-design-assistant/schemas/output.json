@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProductDesignAssistant_Output",
+  "description": "product-design-assistant Core Agent 的輸出格式",
+  "type": "object",
+  "required": ["summary", "analyses", "recommendations"],
+  "properties": {
+    "summary": {
+      "type": "object",
+      "description": "設計分析摘要",
+      "required": ["problem_statement", "key_insights"],
+      "properties": {
+        "problem_statement": {
+          "type": "string",
+          "description": "Core Agent 對設計問題的重新陳述（對齊理解）"
+        },
+        "key_insights": {
+          "type": "array",
+          "description": "最重要的 3-5 個設計洞察",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "confidence_level": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "整體分析可信度（取決於輸入資訊完整度）"
+        }
+      }
+    },
+    "analyses": {
+      "type": "array",
+      "description": "各設計方法的分析結果",
+      "items": {
+        "type": "object",
+        "required": ["method", "result"],
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": ["persona", "competitor_analysis", "cjm"],
+            "description": "使用的設計方法"
+          },
+          "result": {
+            "type": "object",
+            "description": "分析結果，格式依各方法的 Output Schema 定義"
+          },
+          "missing_info": {
+            "type": "array",
+            "description": "分析過程中缺乏的資訊",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "設計建議與下一步行動",
+      "items": {
+        "type": "object",
+        "required": ["priority", "action", "rationale"],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "優先序（1 最高）"
+          },
+          "action": {
+            "type": "string",
+            "description": "具體可執行的設計行動"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "建議此行動的依據（對應到哪個分析洞察）"
+          },
+          "effort": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "預估執行難度"
+          },
+          "impact": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "預估設計影響力"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "next_steps": {
+      "type": "array",
+      "description": "建議的後續研究或驗證行動",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "description": "整體分析中仍需補充的資訊",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
